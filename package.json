@@ -1,0 +1,10 @@
+{
+  "name": "ojo-de-dios-risk-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Matriz de riesgos asistida por IA para Seguridad e Higiene",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2"},
+  "engines": {"node": ">=18"}
+}
