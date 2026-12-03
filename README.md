@@ -1,17 +1,25 @@
-# Ojo de Dios – Risk AI
+# OJO DE DIOS – RISK AI
 
-Aplicación web responsive para análisis preliminar de riesgos en Seguridad e Higiene. Incluye captura/subida de fotografía, análisis mediante API de OpenAI, hallazgos, matriz probabilidad × severidad, recomendaciones, referencias normativas sugeridas, impresión a PDF y exportación CSV.
+Aplicación web responsive para inspecciones preliminares de Seguridad e Higiene y Protección Civil. Permite capturar una fotografía desde el navegador o cargar una imagen, analizarla mediante visión artificial, mostrar hallazgos con probabilidad × severidad, sugerir controles y referencias normativas a verificar, e imprimir/guardar PDF o exportar la matriz a Excel/CSV.
 
-## Publicación en Railway
-1. Sube esta carpeta a un repositorio GitHub o usa el método de despliegue desde código que admita tu cuenta.
-2. Crea un servicio desde el repositorio en Railway.
-3. En Variables agrega `OPENAI_API_KEY` con tu clave de API de OpenAI. Opcional: `OPENAI_MODEL=gpt-4.1-mini`.
-4. Genera un dominio público en Railway.
+## Requisitos
+- Node.js 18 o superior.
+- Una clave de API de OpenAI (se factura por separado de ChatGPT; no uses una clave en el navegador).
 
-No coloques la clave API en el navegador ni la compartas por chat. El uso de la API de OpenAI puede generar cargos separados de la suscripción ChatGPT.
+## Ejecutar localmente
+1. `npm install`
+2. Copia `.env.example` a `.env` y agrega tu clave como `OPENAI_API_KEY=...`.
+3. `npm start`
+4. Abre `http://localhost:3000`.
 
-## Ejecución local
-`npm install` y después `npm start`; abre `http://localhost:3000`.
+## Publicar en Railway
+1. Sube el contenido de esta carpeta a la raíz del repositorio GitHub.
+2. En Railway crea/abre un proyecto y despliega desde ese repositorio.
+3. En Variables del servicio configura `OPENAI_API_KEY` y, opcionalmente, `OPENAI_MODEL=gpt-4.1-mini`.
+4. En Networking genera un dominio público.
+5. Verifica que `https://TU-DOMINIO/api/health` responda `{"ok":true,...}`.
 
-## Límites
-El análisis es orientativo, no certifica cumplimiento legal y no sustituye inspección presencial ni evaluación por personal competente. Las NOM y demás referencias deben validarse según el centro de trabajo y normativa vigente.
+El proyecto usa Railpack, `npm start`, y `/api/health` como healthcheck.
+
+## Seguridad y límites
+La clave API solo se usa en el servidor. No subas `.env` a GitHub. El análisis es orientativo, se limita a lo visible en la imagen y no certifica cumplimiento legal ni sustituye inspecciones, mediciones o validación por personal competente. Las referencias NOM/Protección Civil son sugerencias sujetas a verificación según el centro de trabajo.

@@ -17,7 +17,7 @@ app.post('/api/analyze', async (req,res)=>{
     const data = await response.json();
     if (!response.ok) return res.status(502).json({error:data.error?.message || 'No fue posible consultar el servicio de IA.'});
     const result = JSON.parse(data.choices?.[0]?.message?.content || '{}');
-    result.hallazgos = (result.hallazgos || []).map(h=>({...h,puntuacion:Number(h.probabilidad||1)*Number(h.severidad||1)}));
+    result.hallazgos = (result.hallazgos || []).map(h=>{ const prob=Math.min(5,Math.max(1,Number(h.probabilidad)||1)); const sev=Math.min(5,Math.max(1,Number(h.severidad)||1)); const puntuacion=prob*sev; const nivel=puntuacion>=17?'Crítico':puntuacion>=10?'Alto':puntuacion>=5?'Medio':'Bajo'; const prioridad=nivel==='Crítico'?'Inmediata':nivel==='Alto'?'Alta':nivel==='Medio'?'Media':'Baja'; return {...h,probabilidad:prob,severidad:sev,puntuacion,nivel,prioridad}; });
     res.json(result);
   } catch(e) { console.error(e); res.status(500).json({error:'Ocurrió un error al analizar la imagen.'}); }
 });
